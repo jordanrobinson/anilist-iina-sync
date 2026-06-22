@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        padding: 4px 2px;
+      }
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 4px;
+      }
+      label {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pref-section">
+      <label for="token">AniList access token</label>
+      <input
+        type="text"
+        id="token"
+        data-pref-key="accessToken"
+        placeholder="Paste your AniList access token here"
+      />
+      <p class="small secondary pref-help">
+        Visit
+        anilist.co/api/v2/oauth/authorize?client_id=1549&amp;response_type=token
+        while logged into AniList, authorise the app, then copy the
+        <code>access_token</code> value from the URL you land on and paste it
+        here. The token is valid for one year.
+      </p>
+    </div>
+
+    <div class="pref-section">
+      <label for="overrides">Manual overrides</label>
+      <input
+        type="text"
+        id="overrides"
+        data-pref-key="manualOverrides"
+        placeholder="keyword=anilistId; keyword2=anilistId2"
+      />
+      <p class="small secondary pref-help">
+        For files the automatic parser can't match correctly. If the
+        filename contains <code>keyword</code> (not case sensitive), that
+        AniList ID is used directly, skipping title search. Separate
+        multiple entries with <code>;</code>. Find the AniList ID in the
+        show's URL, e.g. anilist.co/anime/<strong>21</strong>/One-Piece is
+        ID 21. Example:
+        <code>shiboyugi=170567; another-show=12345</code>
+      </p>
+    </div>
+
+    <div class="pref-section">
+      <label for="threshold">Sync threshold (% watched)</label>
+      <input
+        type="number"
+        id="threshold"
+        data-type="int"
+        data-pref-key="syncThreshold"
+        min="50"
+        max="100"
+      />
+      <p class="small secondary pref-help">
+        The episode is marked as watched once you reach this percentage of
+        its duration. Default: 85.
+      </p>
+    </div>
+
+    <div class="pref-section">
+      <label for="minSeconds">Minimum file length (seconds)</label>
+      <input
+        type="number"
+        id="minSeconds"
+        data-type="int"
+        data-pref-key="minEpisodeSeconds"
+        min="0"
+      />
+      <p class="small secondary pref-help">
+        Files shorter than this are ignored, so previews, NCs, and other
+        short clips in the same folder don't get scrobbled by accident.
+        Default: 120.
+      </p>
+    </div>
+  </body>
+</html>

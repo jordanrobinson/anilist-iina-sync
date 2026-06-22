@@ -1,0 +1,19 @@
+{
+  "name": "AniList Sync",
+  "identifier": "uk.co.jordanrobinson.anilist-sync",
+  "version": "1.1.0",
+  "author": {
+    "name": "Jordan Robinson"
+  },
+  "description": "Automatically updates your AniList watch progress when playing media in IINA.",
+  "entry": "main.js",
+  "preferencesPage": "preferences.html",
+  "preferenceDefaults": {
+    "accessToken": "",
+    "manualOverrides": "",
+    "syncThreshold": 85,
+    "minEpisodeSeconds": 120
+  },
+  "permissions": ["show-osd", "network-request"],
+  "allowedDomains": ["graphql.anilist.co"]
+}
